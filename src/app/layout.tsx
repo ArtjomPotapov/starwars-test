@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ApolloProviderClient from "./components/ApolloProviderClient";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,8 +26,27 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+      <body>
+        <ApolloProviderClient>
+          <header
+            className="sticky top-0 z-50 backdrop-blur border-b border-white/10 bg-[var(--bg)]/70"
+          >
+            <div className="mx-auto max-w-5xl px-4 py-3 flex items-center ap-3">
+              <Link href="/" className="flex items-center gap-2">
+                <span
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-brand text-black font-bold"
+                >
+                  SW
+                </span>
+                <span className="font-semibold">Star Wars Characters</span>
+              </Link>
+            </div>
+          </header>
+          <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+          <footer className="mx-auto max-w-5xl px-4 py-10 text-center text-sm text-soft">
+            Made with Next.js • Apollo • Tailwind
+          </footer>
+        </ApolloProviderClient>
       </body>
     </html>
   );
